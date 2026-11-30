@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscriptions &amp; Cutoffs — KitchenSync Ops</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8869038d1ce39e86===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#58579B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E0F4',
+        'on-secondary-container': '#1E1B4B',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#CBD5E1',
+        'optimal': '#047857',
+        'on-optimal': '#FFFFFF',
+        'optimal-accent': '#10B981',
+        'on-optimal-accent': '#022C22',
+        'optimal-container': '#ECFDF5',
+        'on-optimal-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-accent': '#F59E0B',
+        'on-warning-accent': '#451A03',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-accent': '#EF4444',
+        'on-danger-accent': '#1C1C1C',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#991B1B',
+        'zomato': '#E23744',
+        'on-zomato': '#0D0D0D',
+        'swiggy': '#FC8019',
+        'on-swiggy': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative pb-24">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Subscriptions &amp; Cutoffs</h1>
+      <span class="px-2.5 py-1 rounded-full bg-optimal-container text-on-optimal-container font-label text-label-sm inline-flex items-center gap-1" data-design-text-token="label-sm">
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+        BOM Priority
+      </span>
+    </header>
+
+    <main class="px-4 pt-4 flex flex-col gap-4">
+      <!-- Cutoff Control Card -->
+      <section aria-label="Cutoff control">
+        <article class="bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Slot Cutoff Schedule</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">Lunch locks 9:00 AM • Dinner locks 4:00 PM</p>
+            </div>
+            <div class="px-2.5 py-1.5 rounded bg-warning-container text-on-warning-container font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">00:42:18</div>
+          </div>
+          <button type="button" onclick="this.textContent=&#39;Stock Reserved &amp; Prep Locked ✓&#39;; this.classList.replace(&#39;bg-primary&#39;,&#39;bg-optimal&#39;)" class="w-full min-h-touch-target px-4 py-3 rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+            Lock Prep &amp; Reserve Stock
+          </button>
+        </article>
+      </section>
+
+      <!-- 3 Compact Summary Chips -->
+      <section aria-label="Subscription counts">
+        <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
+          <span class="shrink-0 px-3 py-2 rounded-full bg-optimal-container text-on-optimal-container font-label text-label-md tabular-nums" data-design-text-token="label-md">160 Active</span>
+          <span class="shrink-0 px-3 py-2 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums" data-design-text-token="label-md">18 Paused (4.5kg freed)</span>
+          <span class="shrink-0 px-3 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums" data-design-text-token="label-md">12 Swaps</span>
+        </div>
+      </section>
+
+      <!-- Plan Summary Cards -->
+      <section aria-label="Subscription plans" class="grid grid-cols-2 gap-3">
+        <article class="bg-surface rounded-md border border-outline-variant shadow-sm p-3.5 flex flex-col justify-between gap-2">
+          <div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Standard Veg Thali</p>
+            <p class="font-mono text-headline-lg text-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">95</p>
+          </div>
+          <span class="px-2 py-1 rounded bg-optimal-container text-on-optimal-container font-label text-label-sm inline-flex items-center gap-1" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+            100% Stock Reserved
+          </span>
+        </article>
+
+        <article class="bg-surface rounded-md border border-outline-variant shadow-sm p-3.5 flex flex-col justify-between gap-2">
+          <div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">High-Protein Bowl</p>
+            <p class="font-mono text-headline-lg text-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">47</p>
+          </div>
+          <span class="px-2 py-1 rounded bg-optimal-container text-on-optimal-container font-label text-label-sm inline-flex items-center gap-1" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+            100% Stock Reserved
+          </span>
+        </article>
+      </section>
+
+      <!-- Searchable Subscriber Cards -->
+      <section aria-label="Subscribers list" class="flex flex-col gap-3">
+        <div class="relative">
+          <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input id="sub-search" type="search" placeholder="Search subscriber, plan, or note..." class="min-h-touch-target w-full pl-10 pr-4 py-2 rounded-md border border-outline-variant bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+
+        <div id="sub-list" class="flex flex-col gap-2.5">
+          <!-- Sub 1 -->
+          <article class="sub-card bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ananya Sharma</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Standard Veg Thali • Dinner</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-optimal-container text-on-optimal-container font-label text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+                <span class="material-symbols-outlined text-title-md text-optimal" title="Cutoff Locked" aria-label="Cutoff Locked">lock</span>
+              </div>
+            </div>
+            <p class="px-2.5 py-1.5 rounded bg-surface-container-low font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Note: No Onion/Garlic</p>
+          </article>
+
+          <!-- Sub 2 -->
+          <article class="sub-card bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rohan Deshmukh</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">High-Protein Bowl • Lunch</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Swapped</span>
+                <span class="material-symbols-outlined text-title-md text-optimal" title="Cutoff Locked" aria-label="Cutoff Locked">lock</span>
+              </div>
+            </div>
+            <p class="px-2.5 py-1.5 rounded bg-surface-container-low font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Swapped Veg Thali → Paneer Bhurji Bowl</p>
+          </article>
+
+          <!-- Sub 3 -->
+          <article class="sub-card bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Priya Nair</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Standard Veg Thali • Dinner</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Paused</span>
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" title="Stock Freed" aria-label="Stock Freed">lock_open</span>
+              </div>
+            </div>
+            <p class="px-2.5 py-1.5 rounded bg-surface-container-low font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Paused before 4:00 PM cutoff • 250g stock freed</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Material 3 Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant shadow-lg px-2 py-1.5 grid grid-cols-5">
+      <a href="../command/Command.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Command</span>
+      </a>
+      <a href="../orders/Orders.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Orders</span>
+      </a>
+      <a href="../subs/Subs.html" aria-current="page" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="px-4 py-1 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">event_repeat</span>
+        </span>
+        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Subs</span>
+      </a>
+      <a href="../stock/Stock.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Stock</span>
+      </a>
+      <a href="../handover/Handover.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horiz</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Handover</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    document.getElementById('sub-search').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('.sub-card').forEach(card => {
+        card.classList.toggle('hidden', !card.textContent.toLowerCase().includes(q));
+      });
+    });
+  </script>
+
+
+</body></html>

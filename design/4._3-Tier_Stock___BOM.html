@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Tier Stock, BOM &amp; Carryover — KitchenSync Ops</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8869038d1ce39e86===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#58579B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E0F4',
+        'on-secondary-container': '#1E1B4B',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#CBD5E1',
+        'optimal': '#047857',
+        'on-optimal': '#FFFFFF',
+        'optimal-accent': '#10B981',
+        'on-optimal-accent': '#022C22',
+        'optimal-container': '#ECFDF5',
+        'on-optimal-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-accent': '#F59E0B',
+        'on-warning-accent': '#451A03',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-accent': '#EF4444',
+        'on-danger-accent': '#1C1C1C',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#991B1B',
+        'zomato': '#E23744',
+        'on-zomato': '#0D0D0D',
+        'swiggy': '#FC8019',
+        'on-swiggy': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative pb-24">
+    <!-- Top App Bar + Slot-Flow Stepper + 3 Material Tabs -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-4 pt-3 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">3-Tier Stock &amp; BOM</h1>
+        <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Multi-Slot Lookahead</span>
+      </div>
+
+      <!-- Slot-Flow Stepper -->
+      <div class="flex items-center gap-1 overflow-x-auto pb-1 font-label text-label-sm" aria-label="Slot carryover flow">
+        <span class="shrink-0 px-2 py-1 rounded bg-surface-container text-on-surface-variant" data-design-text-token="label-sm">Last Dinner</span>
+        <span class="material-symbols-outlined text-body-sm text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+        <span class="shrink-0 px-2 py-1 rounded bg-primary text-on-primary" data-design-text-token="label-sm">Breakfast (Now)</span>
+        <span class="material-symbols-outlined text-body-sm text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+        <span class="shrink-0 px-2 py-1 rounded bg-surface-container text-on-surface-variant" data-design-text-token="label-sm">Lunch</span>
+        <span class="material-symbols-outlined text-body-sm text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+        <span class="shrink-0 px-2 py-1 rounded bg-surface-container text-on-surface-variant" data-design-text-token="label-sm">Dinner</span>
+      </div>
+
+      <!-- 3 Material Tabs -->
+      <div role="tablist" aria-label="Stock tiers" class="grid grid-cols-3 -mx-4 border-t border-outline-variant">
+        <button role="tab" id="tab-raw" aria-selected="true" aria-controls="panel-raw" tabindex="0" class="min-h-touch-target px-2 py-2.5 border-b-2 border-primary text-primary font-label text-label-md inline-flex items-center justify-center" data-design-text-token="label-md">Raw &amp; Shared</button>
+        <button role="tab" id="tab-batches" aria-selected="false" aria-controls="panel-batches" tabindex="-1" class="min-h-touch-target px-2 py-2.5 border-b-2 border-transparent text-on-surface-variant font-label text-label-md inline-flex items-center justify-center" data-design-text-token="label-md">Prep Batches</button>
+        <button role="tab" id="tab-bom" aria-selected="false" aria-controls="panel-bom" tabindex="-1" class="min-h-touch-target px-2 py-2.5 border-b-2 border-transparent text-on-surface-variant font-label text-label-md inline-flex items-center justify-center" data-design-text-token="label-md">Recipe BOM</button>
+      </div>
+    </header>
+
+    <main class="px-4 pt-4 flex flex-col gap-3">
+      <!-- Search Bar -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input id="stock-search" type="search" placeholder="Search Paneer, Potatoes, Makhani Gravy..." class="min-h-touch-target w-full pl-10 pr-4 py-2 rounded-md border border-outline-variant bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+      </div>
+
+      <!-- Panel 1: Raw & Shared -->
+      <section id="panel-raw" role="tabpanel" aria-labelledby="tab-raw" class="flex flex-col gap-3">
+        <!-- Stock Card 1: Fresh Paneer -->
+        <article onclick="openBomSheet()" class="stock-card cursor-pointer bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Fresh Paneer</h3>
+                <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">From Last Dinner</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">Tap to inspect 3-tier BOM &amp; shared slots</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-optimal-container text-on-optimal-container font-label text-label-sm" data-design-text-token="label-sm">Safe till Dinner</span>
+          </header>
+          <div class="grid grid-cols-3 gap-2 bg-surface-container-low rounded p-2.5">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Physical</p>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">8.5 kg</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sub-Reserved</p>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">8.1 kg</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Free-to-Sell</p>
+              <p class="font-mono text-mono-md text-danger tabular-nums" data-design-text-token="mono-md">0.4 kg</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-danger" data-design-text-token="label-sm">Par: Below Min (Auto-86 Armed)</span>
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Inspect BOM →</span>
+          </div>
+        </article>
+
+        <!-- Stock Card 2: Milk -->
+        <article class="stock-card bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Full-Cream Milk</h3>
+                <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Morning PO</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">Shared: Chai, Poha, Makhani, Kheer</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Use by Lunch</span>
+          </header>
+          <div class="grid grid-cols-3 gap-2 bg-surface-container-low rounded p-2.5">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Physical</p>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">14.0 L</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sub-Reserved</p>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">9.5 L</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Free-to-Sell</p>
+              <p class="font-mono text-mono-md text-optimal tabular-nums" data-design-text-token="mono-md">4.5 L</p>
+            </div>
+          </div>
+          <span class="font-label text-label-sm text-optimal" data-design-text-token="label-sm">Par: Optimal</span>
+        </article>
+      </section>
+
+      <!-- Panel 2: Prep Batches -->
+      <section id="panel-batches" role="tabpanel" aria-labelledby="tab-batches" class="hidden flex flex-col gap-3">
+        <article class="bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Makhani Gravy (Chilled Base)</h3>
+            <span class="px-2.5 py-1 rounded-full bg-optimal-container text-on-optimal-container font-label text-label-sm" data-design-text-token="label-sm">Safe till Dinner</span>
+          </div>
+          <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">3.0 L Carryover + 12.0 L Batch 1</p>
+        </article>
+      </section>
+
+      <!-- Panel 3: Recipe BOM -->
+      <section id="panel-bom" role="tabpanel" aria-labelledby="tab-bom" class="hidden flex flex-col gap-3">
+        <article onclick="openBomSheet()" class="cursor-pointer bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex items-center justify-between">
+          <div>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Paneer Butter Masala</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">150g Paneer + 180ml Makhani + 15g Butter</p>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">chevron_right</span>
+        </article>
+      </section>
+    </main>
+
+    <!-- Open Preview: Item Detail Bottom Sheet (Paneer Butter Masala / Paneer) -->
+    <div id="bom-sheet" class="fixed bottom-16 left-0 right-0 z-30 flex justify-center pointer-events-none">
+      <div class="pointer-events-auto w-full max-w-md bg-surface rounded-t-xl border-t-2 border-outline-variant shadow-xl p-4 flex flex-col gap-3 max-h-[58vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">3-Tier Recipe BOM</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-1" data-design-text-token="headline-md">Paneer Butter Masala</h2>
+          </div>
+          <button id="close-bom-btn" type="button" aria-label="Close BOM Sheet" class="w-touch-target h-touch-target rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 3-Tier BOM Breakdown -->
+        <div class="bg-surface-container-low rounded-md border border-outline-variant p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Fresh Paneer (Raw)</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">150 g</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Makhani Gravy (Semi-Finished Base)</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">180 ml</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Butter &amp; Fresh Cream</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">35 g</span>
+          </div>
+          <div class="pt-2 border-t border-outline-variant flex items-center justify-between gap-2">
+            <label for="yield-loss" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Editable Yield Loss %</label>
+            <input id="yield-loss" type="number" value="6" class="w-20 min-h-touch-target rounded border border-outline-variant bg-surface px-2.5 py-1 font-mono text-mono-md text-right text-on-surface tabular-nums">
+          </div>
+        </div>
+
+        <!-- Max Portions & Auto-86 Toggle -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-md bg-danger-container text-on-danger-container">
+            <p class="font-label text-label-sm text-on-danger-container" data-design-text-token="label-sm">Max Portions (Free Stock)</p>
+            <p class="font-mono text-headline-md text-on-danger-container tabular-nums" data-design-text-token="headline-md">2 portions</p>
+          </div>
+          <label class="p-3 rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-1 cursor-pointer">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Auto-86 Toggle</span>
+            <button type="button" role="switch" aria-checked="true" onclick="this.setAttribute(&#39;aria-checked&#39;, String(this.getAttribute(&#39;aria-checked&#39;)!==&#39;true&#39;))" class="w-12 h-7 rounded-full bg-danger p-0.5 inline-flex items-center justify-end">
+              <span class="w-5 h-5 rounded-full bg-on-danger shadow-sm"></span>
+            </button>
+          </label>
+        </div>
+
+        <!-- Shared Across Slots -->
+        <div class="flex flex-col gap-1.5">
+          <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Dishes Sharing Fresh Paneer</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Breakfast: Paneer Bhurji Sandwich</span>
+            <span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Lunch: Veg Thali</span>
+            <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Dinner: Paneer Butter Masala</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persistent Material 3 Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant shadow-lg px-2 py-1.5 grid grid-cols-5">
+      <a href="../command/Command.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Command</span>
+      </a>
+      <a href="../orders/Orders.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Orders</span>
+      </a>
+      <a href="../subs/Subs.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Subs</span>
+      </a>
+      <a href="../stock/Stock.html" aria-current="page" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="px-4 py-1 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inventory_2</span>
+        </span>
+        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Stock</span>
+      </a>
+      <a href="../handover/Handover.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horiz</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Handover</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const bomSheet = document.getElementById('bom-sheet');
+    function openBomSheet() { bomSheet.classList.remove('hidden'); }
+    document.getElementById('close-bom-btn').addEventListener('click', () => bomSheet.classList.add('hidden'));
+
+    const tabs = document.querySelectorAll('[role="tab"]');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          const sel = t === tab;
+          t.setAttribute('aria-selected', String(sel));
+          t.className = sel
+            ? 'min-h-touch-target px-2 py-2.5 border-b-2 border-primary text-primary font-label text-label-md inline-flex items-center justify-center'
+            : 'min-h-touch-target px-2 py-2.5 border-b-2 border-transparent text-on-surface-variant font-label text-label-md inline-flex items-center justify-center';
+          document.getElementById(t.getAttribute('aria-controls')).classList.toggle('hidden', !sel);
+        });
+      });
+    });
+
+    document.getElementById('stock-search').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('.stock-card').forEach(card => {
+        card.classList.toggle('hidden', !card.textContent.toLowerCase().includes(q));
+      });
+    });
+  </script>
+
+
+</body></html>

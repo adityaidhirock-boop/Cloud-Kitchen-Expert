@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command — KitchenSync Ops</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8869038d1ce39e86===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#58579B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E0F4',
+        'on-secondary-container': '#1E1B4B',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#CBD5E1',
+        'optimal': '#047857',
+        'on-optimal': '#FFFFFF',
+        'optimal-accent': '#10B981',
+        'on-optimal-accent': '#022C22',
+        'optimal-container': '#ECFDF5',
+        'on-optimal-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-accent': '#F59E0B',
+        'on-warning-accent': '#451A03',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-accent': '#EF4444',
+        'on-danger-accent': '#1C1C1C',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#991B1B',
+        'zomato': '#E23744',
+        'on-zomato': '#0D0D0D',
+        'swiggy': '#FC8019',
+        'on-swiggy': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative pb-36">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button id="slot-cycle-btn" type="button" class="min-h-touch-target px-3 py-2 rounded bg-surface-container text-on-surface inline-flex items-center gap-1.5 border border-outline-variant">
+          <span class="font-headline text-headline-md text-on-surface" id="slot-label" data-design-text-token="headline-md">Dinner</span>
+          <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="px-2.5 py-1.5 rounded-full bg-warning-container text-on-warning-container inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Locks 42m</span>
+        </div>
+      </div>
+
+      <!-- Channel Sync Status Dots -->
+      <div class="flex items-center gap-2 bg-surface-container-low px-2.5 py-1.5 rounded-full border border-outline-variant" aria-label="Channel sync status: Zomato, Swiggy, POS online">
+        <span class="inline-flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-optimal-accent"></span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Zom</span>
+        </span>
+        <span class="inline-flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-optimal-accent"></span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Swg</span>
+        </span>
+        <span class="inline-flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-optimal-accent"></span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">POS</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-4 pt-4 flex flex-col gap-4">
+      <!-- Cross-Slot Carryover Banner -->
+      <section aria-label="Cross-slot carryover summary">
+        <div class="bg-optimal-container text-on-optimal-container rounded-md border border-optimal-accent p-4 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-title-lg text-optimal mt-0.5" aria-hidden="true">eco</span>
+              <div>
+                <p class="font-title text-title-md text-on-optimal-container" data-design-text-token="title-md">From Last Dinner → Breakfast</p>
+                <p class="font-body text-body-sm text-on-optimal-container mt-0.5 tabular-nums" data-design-text-token="body-sm">
+                  14.5 kg usable stock &amp; 2 chilled bases saved <span class="font-mono font-semibold">₹2,400</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-on-optimal-container" data-design-text-token="label-sm">Verified Chiller Carryover</span>
+            <button id="open-repurpose-btn" type="button" class="min-h-touch-target px-3.5 py-2 rounded-full bg-surface text-optimal border border-optimal inline-flex items-center gap-1.5 shadow-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Repurpose Ideas (4)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal Scrollable KPI Strip -->
+      <section aria-label="Shift key metrics">
+        <div class="flex items-stretch gap-2.5 overflow-x-auto pb-1">
+          <div class="min-w-[132px] shrink-0 bg-surface rounded-md border border-outline-variant p-3 flex flex-col justify-between gap-1 shadow-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Locked Subs</span>
+            <span class="font-mono text-headline-md text-optimal tabular-nums" data-design-text-token="headline-md">142</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">100% BOM reserved</span>
+          </div>
+          <div class="min-w-[132px] shrink-0 bg-surface rounded-md border border-outline-variant p-3 flex flex-col justify-between gap-1 shadow-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Live Orders</span>
+            <span class="font-mono text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">38</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">12 Queued • 8 Prep</span>
+          </div>
+          <div class="min-w-[132px] shrink-0 bg-surface rounded-md border border-outline-variant p-3 flex flex-col justify-between gap-1 shadow-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Stock Variance</span>
+            <span class="font-mono text-headline-md text-warning tabular-nums" data-design-text-token="headline-md">-4%</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Paneer &amp; Cream</span>
+          </div>
+          <div class="min-w-[144px] shrink-0 bg-surface rounded-md border border-outline-variant p-3 flex flex-col justify-between gap-1 shadow-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Par Alerts</span>
+            <span class="font-mono text-headline-md text-danger tabular-nums" data-design-text-token="headline-md">3 Low / 2 Surp</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Auto-86 armed</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Staged Batch Prep Card List -->
+      <section aria-label="Staged Batch Prep" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Staged Batch Prep</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Yield-Adjusted BOM</span>
+        </div>
+
+        <!-- Card 1: Makhani Gravy -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Makhani Gravy Base</h3>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">95 Locked Subs + 25 Forecast (120 portions)</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Hold Batch 2</span>
+          </header>
+          <div class="grid grid-cols-3 gap-2 bg-surface-container-low rounded p-2.5">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Batch 1</p>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">12.0 L</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Carryover</p>
+              <p class="font-mono text-mono-md text-optimal tabular-nums" data-design-text-token="mono-md">3.0 L</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tomato/Butter</p>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">Locked</p>
+            </div>
+          </div>
+          <footer>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="this.textContent=&#39;Batch 1 Cooking • KOT Fired&#39;; this.classList.replace(&#39;bg-primary&#39;,&#39;bg-optimal&#39;)" class="w-full min-h-touch-target px-4 py-3 rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">soup_kitchen</span>
+              <span data-design-text-token="label-lg">Cook Now (Batch 1)</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2: Boiled Potatoes -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Boiled Potatoes (Aloo Paratha)</h3>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">48 Breakfast Subs + 18 Forecast (66 portions)</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Hold Batch 2</span>
+          </header>
+          <div class="grid grid-cols-3 gap-2 bg-surface-container-low rounded p-2.5">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Batch 1</p>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">5.5 kg</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">From Dinner</p>
+              <p class="font-mono text-mono-md text-optimal tabular-nums" data-design-text-token="mono-md">2.2 kg</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Yield Loss</p>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">8%</p>
+            </div>
+          </div>
+          <footer>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="this.textContent=&#39;Batch 1 Cooking • KOT Fired&#39;; this.classList.replace(&#39;bg-primary&#39;,&#39;bg-optimal&#39;)" class="w-full min-h-touch-target px-4 py-3 rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">soup_kitchen</span>
+              <span data-design-text-token="label-lg">Cook Now (Batch 1)</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Auto-86 Stock Reserve Cards -->
+      <section aria-label="Auto-86 Stock Reserve" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Auto-86 Stock Reserve</h2>
+          <span class="font-label text-label-sm text-danger" data-design-text-token="label-sm">Trigger &lt; 3 Free</span>
+        </div>
+
+        <!-- Critical Item 1: Paneer Butter Masala (2 Free -> Auto-86 ON) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-md border border-danger-accent shadow-sm p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Paneer Butter Masala</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Shares Fresh Paneer with Morning Breakfast</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">Low Free Stock</span>
+          </header>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-optimal-container rounded p-2.5">
+              <p class="font-label text-label-sm text-on-optimal-container" data-design-text-token="label-sm">Reserved (Subs)</p>
+              <p class="font-mono text-title-lg text-optimal tabular-nums" data-design-text-token="title-lg">42 portions</p>
+            </div>
+            <div class="bg-danger-container rounded p-2.5">
+              <p class="font-label text-label-sm text-on-danger-container" data-design-text-token="label-sm">Free-to-Sell</p>
+              <p class="font-mono text-title-lg text-on-danger-container tabular-nums" data-design-text-token="title-lg">2 portions</p>
+            </div>
+          </div>
+          <label class="min-h-touch-target px-3 py-2 rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-3 cursor-pointer">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Auto-86 Online Menu (Zomato/Swiggy)</span>
+            <button type="button" role="switch" aria-checked="true" onclick="toggleSwitch(this)" class="w-12 h-7 rounded-full bg-danger p-0.5 inline-flex items-center justify-end transition-colors duration-state-change">
+              <span class="w-5 h-5 rounded-full bg-on-danger shadow-sm"></span>
+            </button>
+          </label>
+        </article>
+
+        <!-- Critical Item 2: Chicken Biryani (14 Free -> Safe) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Chicken Biryani</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Basmati Rice + Marinated Chicken locked</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-optimal-container text-on-optimal-container font-label text-label-sm" data-design-text-token="label-sm">Optimal</span>
+          </header>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-surface-container-low rounded p-2.5">
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Reserved (Subs)</p>
+              <p class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">28 portions</p>
+            </div>
+            <div class="bg-optimal-container rounded p-2.5">
+              <p class="font-label text-label-sm text-on-optimal-container" data-design-text-token="label-sm">Free-to-Sell</p>
+              <p class="font-mono text-title-lg text-optimal tabular-nums" data-design-text-token="title-lg">14 portions</p>
+            </div>
+          </div>
+          <label class="min-h-touch-target px-3 py-2 rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-3 cursor-pointer">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Auto-86 Online Menu (Zomato/Swiggy)</span>
+            <button type="button" role="switch" aria-checked="false" onclick="toggleSwitch(this)" class="w-12 h-7 rounded-full bg-surface-container-high border border-outline p-0.5 inline-flex items-center justify-start transition-colors duration-state-change">
+              <span class="w-5 h-5 rounded-full bg-secondary shadow-sm"></span>
+            </button>
+          </label>
+        </article>
+      </section>
+    </main>
+
+    <!-- Floating Action Button (+ Offline Order) -->
+    <div class="fixed bottom-20 right-4 z-30 max-w-md mx-auto">
+      <a href="../orders/Orders.html#offline-pos" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="min-h-touch-target px-5 py-3.5 rounded-lg bg-primary text-on-primary shadow-lg inline-flex items-center justify-center gap-2 transition-transform duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Offline Order</span>
+      </a>
+    </div>
+
+    <!-- Modal Bottom Sheet: Repurpose Ideas -->
+    <div id="repurpose-sheet" class="hidden fixed inset-0 z-40 bg-on-background/40 flex items-end justify-center">
+      <div class="w-full max-w-md bg-surface rounded-t-xl border-t border-outline-variant shadow-xl p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Repurpose Ideas (4)</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">From Last Dinner Chiller Surplus</p>
+          </div>
+          <button id="close-repurpose-btn" type="button" aria-label="Close Repurpose Ideas" class="w-touch-target h-touch-target rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <div class="p-3 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-2">
+            <div>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Aloo Paratha Combo (Breakfast)</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Uses 2.2 kg Boiled Potatoes • Saves ₹540</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-optimal-container text-on-optimal-container font-label text-label-sm" data-design-text-token="label-sm">+18 Bowls</span>
+          </div>
+          <div class="p-3 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-2">
+            <div>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Paneer Bhurji Sandwich (Breakfast)</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Uses 1.5 kg Fresh Paneer • Saves ₹860</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-optimal-container text-on-optimal-container font-label text-label-sm" data-design-text-token="label-sm">+15 Orders</span>
+          </div>
+        </div>
+        <a href="../handover/Handover.html" class="w-full min-h-touch-target px-4 py-3 rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center" data-design-text-token="label-lg">Open Handover &amp; Flash Combos</a>
+      </div>
+    </div>
+
+    <!-- Persistent Material 3 Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant shadow-lg px-2 py-1.5 grid grid-cols-5">
+      <a href="../command/Command.html" aria-current="page" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="px-4 py-1 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+        </span>
+        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Command</span>
+      </a>
+      <a href="../orders/Orders.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Orders</span>
+      </a>
+      <a href="../subs/Subs.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Subs</span>
+      </a>
+      <a href="../stock/Stock.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Stock</span>
+      </a>
+      <a href="../handover/Handover.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horiz</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Handover</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const slots = ['Dinner', 'Breakfast', 'Lunch'];
+    let slotIdx = 0;
+    document.getElementById('slot-cycle-btn').addEventListener('click', () => {
+      slotIdx = (slotIdx + 1) % slots.length;
+      document.getElementById('slot-label').textContent = slots[slotIdx];
+    });
+
+    function toggleSwitch(btn) {
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', String(!checked));
+      const thumb = btn.querySelector('span');
+      if (!checked) {
+        btn.className = 'w-12 h-7 rounded-full bg-danger p-0.5 inline-flex items-center justify-end transition-colors duration-state-change';
+        thumb.className = 'w-5 h-5 rounded-full bg-on-danger shadow-sm';
+      } else {
+        btn.className = 'w-12 h-7 rounded-full bg-surface-container-high border border-outline p-0.5 inline-flex items-center justify-start transition-colors duration-state-change';
+        thumb.className = 'w-5 h-5 rounded-full bg-secondary shadow-sm';
+      }
+    }
+
+    const repurposeSheet = document.getElementById('repurpose-sheet');
+    document.getElementById('open-repurpose-btn').addEventListener('click', () => repurposeSheet.classList.remove('hidden'));
+    document.getElementById('close-repurpose-btn').addEventListener('click', () => repurposeSheet.classList.add('hidden'));
+  </script>
+
+
+</body></html>

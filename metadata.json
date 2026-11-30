@@ -1,0 +1,6 @@
+{
+  "name": "KitchenSync Ops",
+  "description": "Cloud kitchen command center for live orders & POS, subscription cutoffs, 3-tier stock & BOM, and shift handover.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

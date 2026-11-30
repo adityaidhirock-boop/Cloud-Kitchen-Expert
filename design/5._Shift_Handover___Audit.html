@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shift Handover, Repurpose &amp; Audit — KitchenSync Ops</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8869038d1ce39e86===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#58579B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E0F4',
+        'on-secondary-container': '#1E1B4B',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#CBD5E1',
+        'optimal': '#047857',
+        'on-optimal': '#FFFFFF',
+        'optimal-accent': '#10B981',
+        'on-optimal-accent': '#022C22',
+        'optimal-container': '#ECFDF5',
+        'on-optimal-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-accent': '#F59E0B',
+        'on-warning-accent': '#451A03',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-accent': '#EF4444',
+        'on-danger-accent': '#1C1C1C',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#991B1B',
+        'zomato': '#E23744',
+        'on-zomato': '#0D0D0D',
+        'swiggy': '#FC8019',
+        'on-swiggy': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative pb-24">
+    <!-- Top App Bar + Handover Selector -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-4 py-3 flex flex-col gap-2">
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Shift Handover &amp; Audit</h1>
+      <div class="flex items-center justify-between gap-2 bg-surface-container-low px-3 py-2 rounded border border-outline-variant">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Closing: Dinner</span>
+        <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+        <button id="target-slot-btn" type="button" class="font-label text-label-md text-primary inline-flex items-center gap-1" data-design-text-token="label-md">
+          <span id="target-slot-text">Morning Breakfast</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-4 pt-4 flex flex-col gap-4">
+      <!-- Smart Carryover & Repurpose Cards -->
+      <section aria-label="Smart Carryover and Repurpose" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Smart Carryover</h2>
+          <span class="shrink-0 font-label text-label-sm text-optimal" data-design-text-token="label-sm">Chiller Guardrails ON</span>
+        </div>
+
+        <!-- Card 1: Boiled Potatoes (Safe) -->
+        <article class="bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">2.2 kg Boiled Potatoes</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Prepped Cut • Promote Aloo Paratha in Breakfast</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-optimal-container text-on-optimal-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">18h Left</span>
+          </header>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="this.textContent=&#39;Carried Over ✓&#39;; this.classList.replace(&#39;bg-primary&#39;,&#39;bg-optimal&#39;)" class="min-h-touch-target px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Carryover to Slot</button>
+            <button type="button" onclick="this.textContent=&#39;Flash Sent ✓&#39;" class="min-h-touch-target px-3 py-2.5 rounded bg-primary-container text-on-primary-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Push Flash Combo</button>
+          </div>
+        </article>
+
+        <!-- Card 2: Fresh Paneer + Makhani Base (Safe) -->
+        <article class="bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">1.5 kg Paneer &amp; 3L Makhani</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Promote Paneer Butter Masala in Lunch</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-optimal-container text-on-optimal-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">24h Left</span>
+          </header>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="this.textContent=&#39;Carried Over ✓&#39;; this.classList.replace(&#39;bg-primary&#39;,&#39;bg-optimal&#39;)" class="min-h-touch-target px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Carryover to Slot</button>
+            <button type="button" onclick="this.textContent=&#39;Flash Sent ✓&#39;" class="min-h-touch-target px-3 py-2.5 rounded bg-primary-container text-on-primary-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Push Flash Combo</button>
+          </div>
+        </article>
+
+        <!-- Card 3: Expired / Guardrail Blocked (Rose Disabled) -->
+        <article class="bg-danger-container rounded-md border border-danger-accent p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-lg text-on-danger-container" data-design-text-token="title-lg">0.8 kg Cooked Poha</h3>
+              <p class="font-body text-body-sm text-on-danger-container" data-design-text-token="body-sm">Cooked Base expires before Morning Breakfast</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-danger text-on-danger font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Expires 2h</span>
+          </header>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" disabled class="min-h-touch-target px-3 py-2.5 rounded bg-surface-container text-on-danger-container border border-danger-accent font-label text-label-md cursor-not-allowed" data-design-text-token="label-md">Blocked (Expired)</button>
+            <button type="button" disabled class="min-h-touch-target px-3 py-2.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md cursor-not-allowed" data-design-text-token="label-md">Flash Disabled</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Net Vendor Purchase List Card -->
+      <section aria-label="Net Vendor Purchase List">
+        <article class="bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Net Vendor Purchase List</h2>
+            <span class="px-2.5 py-1 rounded-full bg-optimal-container text-on-optimal-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Saved ₹2,400</span>
+          </header>
+          <div class="flex flex-col gap-2 text-body-sm">
+            <div class="flex items-center justify-between py-1.5 border-b border-outline-variant">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Fresh Paneer</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">10.0 kg - 1.5 kg = <strong class="text-optimal">8.5 kg</strong></span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-outline-variant">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Potatoes</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">12.0 kg - 2.2 kg = <strong class="text-optimal">9.8 kg</strong></span>
+            </div>
+            <div class="flex items-center justify-between py-1.5">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Onions &amp; Tomatoes</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">15.0 kg - 3.5 kg = <strong class="text-optimal">11.5 kg</strong></span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 5-Min Audit & Waste Logger Card -->
+      <section aria-label="5-Min Audit and Waste Logger">
+        <article class="bg-surface rounded-md border border-outline-variant shadow-sm p-4 flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">5-Min Audit &amp; Waste Logger</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Top high-cost items physical count</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">-4.0% Var</span>
+          </header>
+
+          <!-- Physical Count Steppers -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between bg-surface-container-low rounded p-2.5">
+              <div>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Paneer (kg)</p>
+                <p class="font-body text-body-sm text-danger tabular-nums" data-design-text-token="body-sm">Var: -4.2%</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="stepAudit(&#39;audit-paneer&#39;, -0.5)" class="w-touch-target h-touch-target rounded bg-surface border border-outline-variant font-title text-title-lg">-</button>
+                <span id="audit-paneer" class="w-12 text-center font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">8.5</span>
+                <button type="button" onclick="stepAudit(&#39;audit-paneer&#39;, 0.5)" class="w-touch-target h-touch-target rounded bg-primary text-on-primary font-title text-title-lg">+</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-surface-container-low rounded p-2.5">
+              <div>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Chicken / Oil / Milk / Cream</p>
+                <p class="font-body text-body-sm text-optimal tabular-nums" data-design-text-token="body-sm">Var: -1.1% (Within Par)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="stepAudit(&#39;audit-milk&#39;, -0.5)" class="w-touch-target h-touch-target rounded bg-surface border border-outline-variant font-title text-title-lg">-</button>
+                <span id="audit-milk" class="w-12 text-center font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">14.0</span>
+                <button type="button" onclick="stepAudit(&#39;audit-milk&#39;, 0.5)" class="w-touch-target h-touch-target rounded bg-primary text-on-primary font-title text-title-lg">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Chip Quick Waste Logger -->
+          <div class="flex flex-col gap-1.5">
+            <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Quick Waste Reason</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="selectWaste(this)" class="waste-chip min-h-touch-target px-3 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Over-Prepped</button>
+              <button type="button" onclick="selectWaste(this)" class="waste-chip min-h-touch-target px-3 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Spoiled</button>
+              <button type="button" onclick="selectWaste(this)" class="waste-chip min-h-touch-target px-3 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Burnt</button>
+              <button type="button" onclick="selectWaste(this)" class="waste-chip min-h-touch-target px-3 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Return</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Persistent Material 3 Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant shadow-lg px-2 py-1.5 grid grid-cols-5">
+      <a href="../command/Command.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Command</span>
+      </a>
+      <a href="../orders/Orders.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Orders</span>
+      </a>
+      <a href="../subs/Subs.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Subs</span>
+      </a>
+      <a href="../stock/Stock.html" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="px-4 py-1 rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Stock</span>
+      </a>
+      <a href="../handover/Handover.html" aria-current="page" class="min-h-touch-target flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="px-4 py-1 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">swap_horiz</span>
+        </span>
+        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Handover</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const targets = ['Morning Breakfast', 'Next Dinner'];
+    let targetIdx = 0;
+    document.getElementById('target-slot-btn').addEventListener('click', () => {
+      targetIdx = (targetIdx + 1) % targets.length;
+      document.getElementById('target-slot-text').textContent = targets[targetIdx];
+    });
+
+    function stepAudit(id, delta) {
+      const el = document.getElementById(id);
+      const next = Math.max(0, parseFloat(el.textContent) + delta);
+      el.textContent = next.toFixed(1);
+    }
+
+    function selectWaste(btn) {
+      document.querySelectorAll('.waste-chip').forEach(c => {
+        c.className = 'waste-chip min-h-touch-target px-3 py-2 rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-md';
+      });
+      btn.className = 'waste-chip min-h-touch-target px-3 py-2 rounded-full bg-danger text-on-danger font-label text-label-md';
+    }
+  </script>
+
+
+</body></html>

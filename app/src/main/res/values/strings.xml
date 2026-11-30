@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">KitchenSync Ops</string>
+
+    <!-- Navigation -->
+    <string name="nav_command">Command</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_subs">Subs</string>
+    <string name="nav_stock">Stock</string>
+    <string name="nav_handover">Handover</string>
+
+    <!-- Actions & Common -->
+    <string name="action_offline_order">Offline Order</string>
+    <string name="action_close">Close</string>
+    <string name="action_inspect_bom">Inspect BOM →</string>
+
+    <!-- Command Screen -->
+    <string name="command_locks_countdown">Locks 42m</string>
+    <string name="command_carryover_title">From Last Dinner → Breakfast</string>
+    <string name="command_carryover_subtitle">14.5 kg usable stock &amp; 2 chilled bases saved ₹2,400</string>
+    <string name="command_carryover_verified">Verified Chiller Carryover</string>
+    <string name="command_repurpose_ideas_cta">Repurpose Ideas (4)</string>
+    <string name="command_staged_batch_prep">Staged Batch Prep</string>
+    <string name="command_yield_adjusted_bom">Yield-Adjusted BOM</string>
+    <string name="command_cook_now">Cook Now (Batch 1)</string>
+    <string name="command_cooking_kot_fired">Batch 1 Cooking • KOT Fired</string>
+    <string name="command_auto_86_reserve">Auto-86 Stock Reserve</string>
+    <string name="command_trigger_rule">Trigger &lt; 3 Free</string>
+    <string name="command_auto_86_label">Auto-86 Online Menu (Zomato/Swiggy)</string>
+    <string name="command_open_handover_cta">Open Handover &amp; Flash Combos</string>
+
+    <!-- Orders Screen -->
+    <string name="orders_title">Live Orders &amp; POS</string>
+    <string name="orders_bom_auto_deduct">BOM Auto-Deduct ON</string>
+    <string name="orders_stock_deducted">Stock Deducted ✓</string>
+    <string name="orders_start_prep">Start Prep</string>
+    <string name="orders_ready_btn">Ready</string>
+    <string name="orders_new_offline_title">New Offline Order</string>
+    <string name="orders_new_offline_subtitle">Walk-in / Phone / WhatsApp • Locks Free-to-Sell</string>
+    <string name="orders_note_label">Customer / Kitchen Note</string>
+    <string name="orders_note_placeholder">e.g., WhatsApp pickup at 8:15 PM, less oil</string>
+    <string name="orders_fire_kot">Fire KOT &amp; Deduct Stock</string>
+
+    <!-- Subs Screen -->
+    <string name="subs_title">Subscriptions &amp; Cutoffs</string>
+    <string name="subs_bom_priority">BOM Priority</string>
+    <string name="subs_cutoff_schedule">Slot Cutoff Schedule</string>
+    <string name="subs_cutoff_subtitle">Lunch locks 9:00 AM • Dinner locks 4:00 PM</string>
+    <string name="subs_lock_prep_cta">Lock Prep &amp; Reserve Stock</string>
+    <string name="subs_locked_cta">Stock Reserved &amp; Prep Locked ✓</string>
+    <string name="subs_search_placeholder">Search subscriber, plan, or note…</string>
+
+    <!-- Stock Screen -->
+    <string name="stock_title">3-Tier Stock &amp; BOM</string>
+    <string name="stock_multi_slot">Multi-Slot Lookahead</string>
+    <string name="stock_search_placeholder">Search Paneer, Potatoes, Makhani Gravy…</string>
+
+    <!-- Handover Screen -->
+    <string name="handover_title">Shift Handover &amp; Audit</string>
+    <string name="handover_closing_dinner">Closing: Dinner</string>
+    <string name="handover_smart_carryover">Smart Carryover</string>
+    <string name="handover_chiller_guardrails">Chiller Guardrails ON</string>
+    <string name="handover_net_vendor_title">Net Vendor Purchase List</string>
+    <string name="handover_audit_title">5-Min Audit &amp; Waste Logger</string>
+    <string name="handover_audit_subtitle">Top high-cost items physical count</string>
+    <string name="handover_waste_reason_label">Quick Waste Reason</string>
+</resources>
